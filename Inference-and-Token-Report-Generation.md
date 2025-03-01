@@ -30,7 +30,7 @@ Here's a summary of the Solana AI Agent Market, based on information from [GoatI
 
 ## Response
 
-```json
+```typescript
 {
   summary: 'TensoriumAI (TNSR) is an AI agent project focused on blockchain innovation and AI-human collaboration. Launched in November 2024, it operates on the Solana chain using the ai16z framework. With a market cap of $966,216 and modest trading volume of $225,600, it competes with more established AI agent projects like Moby AI ($18.7M market cap) and Orbit ($17.9M market cap). The project features doxxed developers and community presence across Twitter, Telegram, and their website.',
   riskProfile: {
