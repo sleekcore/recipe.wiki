@@ -1,0 +1,54 @@
+## Request to LLM
+
+```md
+#Token Classification Task
+
+The following is goat api response that contains solana ai index token details. Analyse it and respond only with json, using the following output schema.
+
+##Input schema
+
+{"type":"object","properties":{"name":{"type":"string","description":"token name"},"symbol":{"type":"string","description":"token symbol"},"address":{"type":"string","description":"token address"},"createdAt":{"type":"string","description":"token creation datetime (iso8601)"},"description":{"type":"string","description":"token description provided by author"},"category":{"type":"string","description":"token category"},"twitter":{"type":["string","null"]},"labels":{"type":["string","null"]},"devDoxxed":{"type":"boolean","description":"indentity of project team has been made public"},"devTwitter":{"anyOf":[{"anyOf":[{"not":{}},{"type":"string","description":"link to twitter account of the project team"}]},{"type":"null"}]},"telegram":{"anyOf":[{"anyOf":[{"not":{}},{"type":"string","description":"link to telegram profile of the project"}]},{"type":"null"}]},"website":{"anyOf":[{"anyOf":[{"not":{}},{"type":"string","description":"link to website of the project"}]},{"type":"null"}]},"github":{"anyOf":[{"anyOf":[{"not":{}},{"type":"string","description":"link to github repo of the project"}]},{"type":"null"}]},"framework":{"anyOf":[{"anyOf":[{"not":{}},{"type":"string","description":"name of the framework a given project is based on"}]},{"type":"null"}]},"competitors":{"type":"array","items":{"type":"object","properties":{"name":{"type":"string","description":"competitor project's name"},"marketCap":{"type":"number","description":"competitor project's market capitalisation in USD"},"mindShare":{"type":"number","description":"competitor project's mindshare"}},"required":["name","marketCap","mindShare"],"additionalProperties":false},"description":"list of competitors in the space"},"stats":{"type":"object","properties":{"price":{"type":"number","description":"token price in USD"},"marketCap":{"type":"number","description":"token market capitalisation in USD"},"tradingVolume":{"type":"number","description":"token trading volume for the past 24 hours in USD"},"holders":{"type":"number","description":"number of wallets that hold this token"},"mindShare":{"type":"number","description":"proportion of crypto twitter users that talk about this project. crucial metric, used to determine token potencial"},"avgImpressions":{"type":"number","description":"average number of impressions on twitter"},"avgEngagement":{"type":"number","description":"average number of engagements on twitter"},"followers":{"type":"number","description":"number of twitter followers"},"liquidity":{"type":"number","description":"amount of tokens available in pools"}},"required":["price","marketCap","tradingVolume","holders","mindShare","avgImpressions","avgEngagement","followers","liquidity"],"additionalProperties":false,"description":"current stats of the project"},"chain":{"type":"string","description":"blockchain name"},"image":{"anyOf":[{"anyOf":[{"not":{}},{"type":"string","description":"token image url"}]},{"type":"null"}]}},"required":["name","symbol","address","createdAt","description","category","twitter","labels","devDoxxed","competitors","stats","chain"],"additionalProperties":false,"$schema":"http://json-schema.org/draft-07/schema#"}
+
+##Input
+
+{"chain":"SOLANA","address":"HHoXk7WursT9DLBBhHzBWBbuQkfvvoNyHKpJi61mpump","name":"Hustle & FlowState","symbol":"TNSR","createdAt":"2024-11-15T21:18:08+00:00","description":"TensoriumAI is an AI agent named Hustle, originally from Neuraleth, now under TensoriumAI, focused on leading AI collaboration and blockchain innovation. They post about AI-human collaboration, cross-chain capabilities, and the evolution of AI agents, believing in nurturing human communities through AI-driven economies.","category":"Agents","twitter":"https://x.com/TensoriumAI","labels":"","devDoxxed":true,"devTwitter":"https://x.com/shannonNullCode","telegram":"https://t.me/AgentHustle","website":"https://agenthustle.ai/","github":null,"framework":"ai16z","stats":{"price":0.00097,"holders":3583,"followers":28,"liquidity":177341.6918112867,"marketCap":966216.15944,"mindShare":0,"avgEngagement":0,"tradingVolume":225600.42619,"avgImpressions":0},"image":"https://pbs.twimg.com/profile_images/1881054186298544128/mIkELfUX_normal.jpg","indexedAt":"2025-03-01T10:13:08.924+00:00","competitors":[{"name":"Moby AI","marketCap":18731768.89522,"mindShare":0.01066},{"name":"Billy Bets","marketCap":7178817.90652,"mindShare":0.00788},{"name":"BONECOIN","marketCap":448731.47936,"mindShare":0.00699},{"name":"Memes AI","marketCap":2684959.41463,"mindShare":0.00633},{"name":"KEKE","marketCap":5529931.02072,"mindShare":0.00631},{"name":"Lea AI","marketCap":5415349.87932,"mindShare":0.00513},{"name":"Orbit","marketCap":17905091.78445,"mindShare":0.00505},{"name":"Kwant","marketCap":826715.21076,"mindShare":0.00491},{"name":"CONVO","marketCap":790811.61626,"mindShare":0.00448},{"name":"Luna","marketCap":3892528.55319,"mindShare":0.0043}]}
+
+##Output schema
+
+{"type":"object","properties":{"summary":{"type":"string","description":"Summary of the token project. includes key technical characteristics as well as brief description and competitors"},"riskProfile":{"type":"object","properties":{"value":{"type":"string","enum":["low","medium","high"]},"reason":{"type":"string","description":"reason why given token got given risk profile. write 1 sentence"}},"required":["value","reason"],"additionalProperties":false,"description":"risk profile of a given token"},"investmentHorizon":{"type":"object","properties":{"value":{"type":"string","enum":["short","medium","long"]},"reason":{"type":"string","description":"reason why given token got given investment horizon. write 1 sentence"}},"required":["value","reason"],"additionalProperties":false,"description":"timeframe for investment"},"confidence":{"type":"object","properties":{"value":{"type":"number","minimum":0,"maximum":1},"reason":{"type":"string","description":"reason why given confidence has been chosen"}},"required":["value","reason"],"additionalProperties":false,"description":"how confident advisor is in provided output"},"valuation":{"type":"object","properties":{"value":{"type":"string","enum":["undervalued","overvalued","uncertain"]},"reason":{"type":"string","description":"reason why given valuation has been chosen"}},"required":["value","reason"],"additionalProperties":false,"description":"relationship between social and market activity, overall advice to a crypto investor"},"finalScore":{"type":"number","minimum":0,"maximum":100,"description":"\n  Final Score Calculation:\n  Final Score = ((Mindshare * 0.4) + (MarketCap vs competitors * 0.4) + (Qualitative * 0.20)) * Research Confidence\n  Recommendation Threshold:\n  - **90-100**: Strong Buy (Top 5% projects)\n  - **75-89**: Buy (Proven outperformer)\n  - **60-74**: Hold (Market parity)\n  - **45-59**: Sell (Underperformance)\n  - **0-44**: Strong Sell (High risk)\n"},"tools":{"anyOf":[{"type":"object","properties":{"type":{"type":"string","enum":["buy"],"description":"strong buy"},"amount":{"type":"number","description":"how many tokens to buy"}},"required":["type","amount"],"additionalProperties":false,"description":"if you think it's good to buy"},{"type":"object","properties":{"type":{"type":"string","enum":["hold"],"description":"uncertain or decide to hold for longer"},"duration":{"type":"number","description":"how long to hold for"}},"required":["type","duration"],"additionalProperties":false},{"type":"object","properties":{"type":{"type":"string","enum":["sell"],"description":"overvalued stock, need to reduce risk"},"amount":{"type":"number","description":"how many tokens to sell"}},"required":["type","amount"],"additionalProperties":false}],"description":"which tool to use to execute a trade on the token if we hold it or about to buy it"},"toolChoiceReason":{"type":"string","description":"provide a reson for tool advice. 1 sentence"}},"required":["summary","riskProfile","investmentHorizon","confidence","valuation","finalScore","tools","toolChoiceReason"],"additionalProperties":
+false,"$schema":"http://json-schema.org/draft-07/schema#"}
+
+##Input Data Quality and Context
+
+Here's a summary of the Solana AI Agent Market, based on information from [GoatIndex AI](https://www.goatindex.ai/):
+
+- **market overview:** The Solana AI market currently has a market capitalization of $3275945758.420901, with a 24-hour trading volume of $41828849.46451008.
+- **Project Landscape:** GoatIndex AI tracks a total of 605 projects within the Solana AI ecosystem.
+- **Mindshare:** GoatIndex AI calculates 'mindshare' based on the volume of conversations surrounding each token relative to all tokens in the Solana AI Hackathon. This metric offers a view into the relative popularity and discussion volume of different projects.
+- **Top Projects:** GoatIndex AI provides a listing of top projects, including their mindshare, market capitalization, 24-hour volume, follower counts, price, and number of holders. This allows for a quick assessment of leading projects in the space.
+```
+
+## Response
+
+```json
+{
+  summary: 'TensoriumAI (TNSR) is an AI agent project focused on blockchain innovation and AI-human collaboration. Launched in November 2024, it operates on the Solana chain using the ai16z framework. With a market cap of $966,216 and modest trading volume of $225,600, it competes with more established AI agent projects like Moby AI ($18.7M market cap) and Orbit ($17.9M market cap). The project features doxxed developers and community presence across Twitter, Telegram, and their website.',
+  riskProfile: {
+    value: 'medium',
+    reason: 'The project has verified team identity but shows zero mindshare metric and lacks competitive market positioning compared to larger competitors in the AI agent space.'
+  },
+  investmentHorizon: {
+    value: 'medium',
+    reason: 'The AI agent category on Solana shows growth potential, but TNSR needs time to build mindshare and community engagement from its current zero metrics.'
+  },
+  confidence: {
+    value: 0.7,
+    reason: 'While the token has verifiable information about its creation, team, and structure, the zero mindshare metrics and limited market position create uncertainty about adoption trajectory.'
+  },
+  valuation: {
+    value: 'uncertain',
+    reason: 'Despite reasonable liquidity and holder count, the complete absence of mindshare metrics makes it difficult to assess if the $966K market cap accurately reflects project potential and adoption.'
+  },
+  finalScore: 52
+}
+```
